@@ -1,0 +1,29 @@
+[package]
+name = "kallima-receiver-input"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "receiver-input"
+path = "receiver_challenge.rs"
+
+[dependencies]
+anyhow = "=1.0.103"
+hex = "=0.4.3"
+orchard = "=0.16.0"
+serde_json = "=1.0.150"
+sha2 = "=0.10.9"
+zcash_address = "=0.14.0"
+zcash_keys = { version = "=0.17.0", features = ["orchard", "sapling"] }
+zcash_note_encryption = "=0.5.1"
+zcash_primitives = "=0.31.0"
+zcash_protocol = { version = "=0.11.0", features = ["kallima-public-amounts"] }
+
+[patch.crates-io]
+zcash_address = { path = "../librustsynth/components/zcash_address" }
+zcash_protocol = { path = "../librustsynth/components/zcash_protocol" }
+zcash_encoding = { path = "../librustsynth/components/zcash_encoding" }

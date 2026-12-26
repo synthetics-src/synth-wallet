@@ -1,0 +1,15 @@
+[package]
+name = "zebra-randomx"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license = "(MIT OR Apache-2.0) AND BSD-3-Clause"
+description = "Reviewed minimal binding to pinned upstream RandomX for the private development chain"
+publish = false
+links = "randomx"
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+hex.workspace = true

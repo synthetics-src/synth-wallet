@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "zebrad-synth-mainnet"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.91"
+publish = false
+
+[[bin]]
+name = "zebrad-synth-mainnet"
+path = "../zebrad/src/bin/zebrad/main.rs"
+
+[dependencies]
+serde_json = "1"
+zebra-chain = { path = "../zebra-chain" }
+zebra-rpc = { path = "../zebra-rpc" }
+zebrad = { path = "../zebrad", features = ["indexer", "kallima-public-amounts"] }
+zcash_protocol = { version = "0.11", features = ["kallima-public-amounts"] }
+
+[patch.crates-io]
+zcash_address = { path = "../../librustsynth/components/zcash_address" }
+zcash_protocol = { path = "../../librustsynth/components/zcash_protocol" }
+zcash_encoding = { path = "../../librustsynth/components/zcash_encoding" }
+
+[profile.release]
+panic = "abort"
+lto = "thin"
+debug = "line-tables-only"
+
+[profile.release.package."*"]
+debug = false

@@ -1,0 +1,87 @@
+[package]
+name = "zallet-synth-mainnet"
+build = "../zebra/build.rs"
+version = "0.1.0-beta.4"
+authors = [
+    "Jack Grigg <jack@electriccoin.co>",
+    "Kris Nuttycombe <kris@electriccoin.co>",
+]
+edition = "2024"
+rust-version = "1.95"
+description = "A prototype wallet. Don't rely on this for privacy or with significant funds yet!"
+repository = "https://github.com/zcash/zallet"
+license = "MIT OR Apache-2.0"
+categories = ["cryptography::cryptocurrencies"]
+publish = false
+
+# Keep public Kallima amounts in a separately resolved and profile-bound executable.
+[workspace]
+
+[[bin]]
+name = "zallet-synth-mainnet"
+path = "../zebra/src/main.rs"
+
+[dependencies]
+zcash_address = "0.14"
+zallet-core = { path = "../../zallet-core", features = ["checked-pczt-storage", "native-age-recipients", "kallima-pool-selection", "synth-mainnet-custody"] }
+
+base64 = "0.22"
+futures = "0.3"
+hex = "0.4"
+i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
+incrementalmerkletree = { version = "0.9", features = ["legacy-api"] }
+orchard = "0.16"
+sapling = { package = "sapling-crypto", version = "0.9" }
+serde = { version = "1", features = ["serde_derive"] }
+jsonrpsee = { version = "0.24", features = ["async-client"] }
+jsonrpsee-http-client = { version = "0.24", default-features = false }
+tokio = { version = "1", features = ["net", "rt-multi-thread"] }
+toml = "0.9"
+tower = { version = "0.4", features = ["timeout"] }
+transparent = { package = "zcash_transparent", version = "0.11" }
+zcash_client_backend = "0.25"
+zcash_primitives = "0.31"
+zcash_protocol = { version = "0.11", features = ["kallima-public-amounts"] }
+# Use the same reviewed source checkout as the node serving this backend.
+zebra-chain = { version = "16", path = "../../../sybra/zebra-chain", features = ["kallima-public-amounts"] }
+zebra-network = { version = "16", path = "../../../sybra/zebra-network" }
+zebra-script = { version = "15", path = "../../../sybra/zebra-script" }
+zebra-rpc = { version = "20", path = "../../../sybra/zebra-rpc" }
+zebra-state = { version = "17", path = "../../../sybra/zebra-state", features = ["indexer"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+default = ["spend-index"]
+
+## Per-outpoint transparent spend detection via Zebra's spend index; always enabled
+## for this backend (the cfg exists so the sources track zallet-core's API shape).
+spend-index = ["zallet-core/spend-index"]
+
+## Allows `zallet` to import zcashd wallets.
+zcashd-import = ["zallet-core/zcashd-import"]
+
+## `zallet rpc` CLI support.
+rpc-cli = ["zallet-core/rpc-cli"]
+
+## `tokio-console` support.
+tokio-console = ["zallet-core/tokio-console"]
+
+[patch.crates-io]
+zcash_pool_migration = { path = "../kallima/migration-selector" }
+rusqlite = { path = "../../../third-party/rusqlite-0.37.0" }
+
+zcash_address = { path = "../../../librustsynth/components/zcash_address" }
+zcash_client_backend = { path = "../kallima/selector" }
+zcash_protocol = { path = "../../../librustsynth/components/zcash_protocol" }
+zcash_encoding = { path = "../../../librustsynth/components/zcash_encoding" }
+# Use libc++ when requested by the StageX musl builder. This upstream fix landed
+# after rocksdb 0.24.0 and can return to crates.io with the next release.
+librocksdb-sys = { git = "https://github.com/rust-rocksdb/rust-rocksdb.git", rev = "0442de85de82234643b5ba0a8f66a13ecf31b17d" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = [
+    'cfg(tokio_unstable)',
+    'cfg(zallet_build, values("merchant_terminal", "wallet"))',
+] }

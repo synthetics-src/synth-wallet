@@ -1,0 +1,22 @@
+[network]
+network = "KallimaV2"
+listen_addr = "127.0.0.1:54131"
+initial_mainnet_peers = []
+initial_testnet_peers = []
+cache_dir = false
+
+[state]
+cache_dir = "/var/lib/synth-kallima-v2/state"
+should_backup_non_finalized_state = false
+
+[rpc]
+listen_addr = "127.0.0.1:54132"
+indexer_listen_addr = "127.0.0.1:54133"
+cookie_dir = "/var/lib/synth-kallima-v2/rpc"
+enable_cookie_auth = true
+
+[mining]
+internal_miner = false
+
+[consensus]
+checkpoint_sync = true
