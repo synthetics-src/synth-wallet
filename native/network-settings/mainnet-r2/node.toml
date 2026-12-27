@@ -1,0 +1,22 @@
+[network]
+network = "SynthMainnet"
+listen_addr = "127.0.0.1:53131"
+initial_mainnet_peers = []
+initial_testnet_peers = []
+cache_dir = false
+
+[state]
+cache_dir = "/var/lib/synth-mainnet/state"
+should_backup_non_finalized_state = false
+
+[rpc]
+listen_addr = "127.0.0.1:53132"
+indexer_listen_addr = "127.0.0.1:53133"
+cookie_dir = "/var/lib/synth-mainnet/rpc"
+enable_cookie_auth = true
+
+[mining]
+internal_miner = false
+
+[consensus]
+checkpoint_sync = true

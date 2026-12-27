@@ -19,6 +19,8 @@ use crate::{
 pub enum PaymentNetwork {
     /// Kallima v2 testnet payment addresses.
     KallimaV2,
+    /// Mainnet payment addresses.
+    Mainnet,
 }
 
 include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../network-settings/", env!("SYNTH_BUILD_PROFILE"), "/address.rs"));
@@ -26,6 +28,7 @@ include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../network-settings/", env!
 impl PaymentNetwork {
     fn parameters(self) -> (NetworkType, [u8; 2], [u8; 2], &'static str) {
         match self {
+            Self::Mainnet => (NetworkType::Main, [0x0e, 0x89], [0x0e, 0x90], "sy"),
             Self::KallimaV2 => (NetworkType::Test, [0x0a, 0x98], [0x0a, 0x9f], "syk2"),
         }
     }

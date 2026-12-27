@@ -1,5 +1,7 @@
 # Kallima participant wallet
 
+For Mainnet mining, follow the [Mainnet quickstart](https://synthetics.money/docs/mining/mainnet) and use the Mainnet wallet release tagged `mainnet-v1.0.0`. The bundled node validates Mainnet blocks. To build these Linux tools from source, run `./mainnet-release/build.sh /absolute/path/to/new-output`.
+
 This Linux x86-64 distribution includes the Kallima V2 wallet, a validating reader node, a local receiver checker and the participant commands. Use a computer you control or an isolated virtual machine on a trusted host. The private invitation supplies the permitted peer address.
 
 Use the wallet walkthrough in [participant/WALKTHROUGH.md](participant/WALKTHROUGH.md). Keep your receiving address, balance, invitation and backup commitment on your own device.

@@ -1,0 +1,34 @@
+{
+  "activation_heights": {
+    "Blossom": 1,
+    "Canopy": 1,
+    "Heartwood": 1,
+    "NU5": 1,
+    "NU6": 1,
+    "NU6.1": 1,
+    "NU6.2": 1,
+    "NU6.3": 1,
+    "Overwinter": 1,
+    "Sapling": 1
+  },
+  "checkpoints": false,
+  "disable_pow": false,
+  "funding_streams": [],
+  "genesis_hash": "7a996eb8f90c4cd99ce103ef61cd1689f48cd149e11a82b4aeb18870f45a844b",
+  "lockbox_disbursements": [],
+  "network_magic": [
+    83,
+    89,
+    78,
+    49
+  ],
+  "network_name": "SynthMainnet",
+  "pre_blossom_halving_interval": 421875,
+  "randomx": {
+    "chain_id_hex": "0f4b1fb0c3625d77bd8938ad8c5cb2a629e241f17166ceef2e8871cf3f682224",
+    "profile_id": "synth-rx-v1/SynthMainnet:53594e31:7a996eb8f90c4cd99ce103ef61cd1689f48cd149e11a82b4aeb18870f45a844b"
+  },
+  "slow_start_interval": 0,
+  "target_difficulty_limit": "001011c400000000000000000000000000000000000000000000000000000000",
+  "temporary_orchard_disabling_soft_fork_height": 2147483647
+}
