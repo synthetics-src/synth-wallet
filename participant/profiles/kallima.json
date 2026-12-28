@@ -1,0 +1,30 @@
+{
+  "attestor": "7d024b1ee8f8a2b4b428593dd904efaab193c666429d3113cbd77e218b421264",
+  "backend": "kallima-v2",
+  "coin_network": "test",
+  "credit_protocol": false,
+  "genesis": "686b5eec034f3d0b14adc4dd4c8215478148f9c4a0f734dab5d3e1c5355a056b",
+  "legacy_setup": "2ee4e2d3d4c6a05cdddbe7d15f9ac817d7cc8c59f02cf959549a68df473f4043",
+  "miner_schema": "kallima",
+  "miner_state": "kallima-miner",
+  "name": "kallima",
+  "network": "KallimaV2",
+  "node_binary": "zebrad-kallima-v2",
+  "opening": [
+    "12bf95244a51d2f0359a93cdffcdb5cd62b3347f11249f5d7ebab7dd366a5230",
+    "851552b6fb4712c812224c02e11eeb404ceadccdb877cf012f35d18a6801eca7"
+  ],
+  "origin": "join-kallima.synthetics.money",
+  "peers_field": "initial_testnet_peers",
+  "ports": [
+    51941,
+    51942,
+    51944,
+    51946
+  ],
+  "profile": "81cdeaa5e69473e069e9f90afc16a9d8393d3ad2d75ab7d6999e5f3ae44dd018",
+  "receiver_prefix": "syk21",
+  "receiver_sha256": "330cf770513e3bfbfdc8b1f97f9d85c9de314b4b9c025755f6b2686c6d8f9d5d",
+  "title": "Kallima V2",
+  "wallet_binary": "zallet-kallima-v2"
+}

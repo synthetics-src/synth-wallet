@@ -1,0 +1,30 @@
+{
+  "attestor": "86a0f3a34bc032e1cffd55127e0799b494b718de1e8b78d71f95c9ae7b02f396",
+  "backend": "synth-mainnet",
+  "coin_network": "main",
+  "credit_protocol": true,
+  "genesis": "7a996eb8f90c4cd99ce103ef61cd1689f48cd149e11a82b4aeb18870f45a844b",
+  "legacy_setup": null,
+  "miner_schema": "synth-mainnet",
+  "miner_state": "synth-mainnet-miner",
+  "name": "mainnet",
+  "network": "SynthMainnet",
+  "node_binary": "zebrad-synth-mainnet",
+  "opening": [
+    "574f9969af41b58a2f785adad86517f584b77b9592b25f1b86910b6f1eaee6f7",
+    "24d84afe7428bae7fd6dc8ee7fac41d4b31b536e129f13a3a0032598b40df680"
+  ],
+  "origin": "join-mainnet.synthetics.money",
+  "peers_field": "initial_mainnet_peers",
+  "ports": [
+    53131,
+    53132,
+    53133,
+    53134
+  ],
+  "profile": "b2de66bda7ec9fb6aedd0de17d1f20f60040a07681945105b09337b71e62d5c4",
+  "receiver_prefix": "sy1",
+  "receiver_sha256": "4045236169e9b5cb8e28cf623901304dd3bd7c6f60c0301192b304a0f8144134",
+  "title": "SYNTH Mainnet",
+  "wallet_binary": "zallet-synth-mainnet"
+}
