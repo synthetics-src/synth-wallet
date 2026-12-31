@@ -3,7 +3,9 @@
   "backend": "synth-mainnet",
   "coin_network": "main",
   "credit_protocol": true,
+  "enrollment_release": "d124227f1c9405dec2fbc03caeb98937a26c32a14a7f1dd972843d57330a35a6",
   "genesis": "7a996eb8f90c4cd99ce103ef61cd1689f48cd149e11a82b4aeb18870f45a844b",
+  "join_protocol": "mainnet-standing-join/1",
   "legacy_setup": null,
   "miner_schema": "synth-mainnet",
   "miner_state": "synth-mainnet-miner",
@@ -25,6 +27,7 @@
   "profile": "b2de66bda7ec9fb6aedd0de17d1f20f60040a07681945105b09337b71e62d5c4",
   "receiver_prefix": "sy1",
   "receiver_sha256": "4045236169e9b5cb8e28cf623901304dd3bd7c6f60c0301192b304a0f8144134",
+  "registration_schema": "synth-pool-registration/2",
   "title": "SYNTH Mainnet",
   "wallet_binary": "zallet-synth-mainnet"
 }

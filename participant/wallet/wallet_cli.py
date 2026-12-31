@@ -39,7 +39,20 @@ def verify_work(public,proof,ctx):
                             stdout=-3,stderr=-3,timeout=10)
         require(proc.returncode==0)
 
+
+def enrollment():
+    join=Path(__file__).resolve().parent.parent/'join'
+    if str(join) not in sys.path:sys.path.insert(0,str(join))
+    import enrollment_recovery
+    if Path(enrollment_recovery.__file__)!=join/'enrollment_recovery.py':
+        raise ValueError('Different installed enrollment reader.')
+    return enrollment_recovery
+
 def answer(packet,wallet,node,tool,proof,receipt_key,request,scope):
+    deadline=packet['context']['expires']
+    delegated=P.get('join_protocol')==P['name']+'-standing-join/1'
+    if delegated:
+        deadline=enrollment().authorize_challenge(packet,int(time.time()))
     record=packet['registration']
     ctx=packet['context']
     standing=record.get('schema')=='synth-pool-registration/2'
@@ -62,12 +75,14 @@ def answer(packet,wallet,node,tool,proof,receipt_key,request,scope):
         require(record.get('lifecycle')=='until-withdrawn' and pin(record.get('tls_identity_sha256'))
                 and 'expires' not in record)
     else:
-        require(type(record['expires']) is int and ctx['expires']<=record['expires'])
+        require(type(record['expires']) is int and (delegated or ctx['expires']<=record['expires']))
     verify_work(record['public'],proof,ctx)
     expected=receipt_key.with_name(receipt_key.name+'.pub').read_text('ascii').split()
     require(' '.join(expected[:2])==record['receipt_public'])
+    require(time.time()<deadline)
     opened=open_challenge(wallet,tool,dict(box=packet['box'],receiver=record['receiver'],context=digest(canonical(ctx))),
                           registration_id=ctx['membership'],nonce=ctx['nonce'],expires=ctx['expires'])
+    require(time.time()<deadline)
     return dict(context=ctx,response=opened['response'],work_signature=proof['work_signature'],
                 receipt_signature=sign(receipt_key,'receipt',ctx))
 
